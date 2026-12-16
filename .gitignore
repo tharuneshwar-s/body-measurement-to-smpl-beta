@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# SMPL-X model files are licensed by MPI-IS and must not be redistributed.
+server/models/body_models/
+
+# Research: downloaded datasets/model assets (each has its own licence) and bulky per-subject outputs.
+research/data/
+research/results/*.npz
+research/results/*.npy
+
+# Legacy artifacts superseded by model_2_preprocessor.json / not used by the server.
+server/models/*.pkl
+server/models/pth_model_1.pth

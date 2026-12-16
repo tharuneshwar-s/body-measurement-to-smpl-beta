@@ -1,0 +1,112 @@
+{
+  "source": "model_2_preprocessor.pkl (scikit-learn 1.2.2 ColumnTransformer: StandardScaler + OneHotEncoder)",
+  "n_samples_seen": 438,
+  "features": [
+    {
+      "key": "height",
+      "column": "height",
+      "mean": 174.55589118069165,
+      "std": 13.511690083898698
+    },
+    {
+      "key": "headCircumference",
+      "column": "head circumference",
+      "mean": 58.71629006619727,
+      "std": 5.479994055630421
+    },
+    {
+      "key": "neckCircumference",
+      "column": "neck circumference",
+      "mean": 35.19465801389955,
+      "std": 4.2201909647908
+    },
+    {
+      "key": "shoulderToCrotchHeight",
+      "column": "shoulder to crotch height",
+      "mean": 63.02730892891209,
+      "std": 5.115391554893715
+    },
+    {
+      "key": "chestCircumference",
+      "column": "chest circumference",
+      "mean": 102.57583367995345,
+      "std": 22.192822762047424
+    },
+    {
+      "key": "waistCircumference",
+      "column": "waist circumference",
+      "mean": 78.55489595319516,
+      "std": 13.885935662333926
+    },
+    {
+      "key": "hipCircumference",
+      "column": "hip circumference",
+      "mean": 94.72556953613018,
+      "std": 12.073390444551606
+    },
+    {
+      "key": "wristCircumference",
+      "column": "wrist right circumference",
+      "mean": 17.33319660549653,
+      "std": 2.2167435575442314
+    },
+    {
+      "key": "bicepCircumference",
+      "column": "bicep right circumference",
+      "mean": 28.11426209969313,
+      "std": 6.702402180133424
+    },
+    {
+      "key": "forearmCircumference",
+      "column": "forearm right circumference",
+      "mean": 25.81836666964445,
+      "std": 4.332263329677456
+    },
+    {
+      "key": "armLength",
+      "column": "arm right length",
+      "mean": 53.50948686469091,
+      "std": 3.437050858207954
+    },
+    {
+      "key": "insideLegHeight",
+      "column": "inside leg height",
+      "mean": 77.57983102918216,
+      "std": 7.764524391266871
+    },
+    {
+      "key": "thighCircumference",
+      "column": "thigh left circumference",
+      "mean": 47.8196420194067,
+      "std": 8.431835106179614
+    },
+    {
+      "key": "calfCircumference",
+      "column": "calf left circumference",
+      "mean": 34.9789158847839,
+      "std": 4.855955698030177
+    },
+    {
+      "key": "ankleCircumference",
+      "column": "ankle left circumference",
+      "mean": 24.110352538102905,
+      "std": 2.4976025277440463
+    },
+    {
+      "key": "shoulderBreadth",
+      "column": "shoulder breadth",
+      "mean": 31.782691153489292,
+      "std": 3.1993032951072644
+    },
+    {
+      "key": "weight",
+      "column": "weight",
+      "mean": 89.35616438356165,
+      "std": 18.343341292221883
+    }
+  ],
+  "genders": [
+    "female",
+    "male"
+  ]
+}

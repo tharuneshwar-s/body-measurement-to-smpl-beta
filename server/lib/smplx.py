@@ -1,27 +1,22 @@
-from smplx import SMPLX
-import trimesh.exchange
-import trimesh.exchange.gltf
-from config.config import SMPLX_MODEL_PATH
+from functools import lru_cache
+
 import torch
-from typing import Any
 import trimesh
+from smplx import SMPLX
+from trimesh.exchange.gltf import export_glb
 
-def load_smplx_model(gender  :str = 'male') -> Any:
-    return SMPLX(model_path=SMPLX_MODEL_PATH, gender=gender)
+from config.config import SMPLX_MODEL_PATH
 
-def get_smplx_mesh(betas : torch.Tensor, format :str = 'glb') -> bytes:
-    smplx_model = load_smplx_model()
-    model = smplx_model(betas=betas)
 
-    vertices = model.vertices.detach().numpy().squeeze()
-    print("Vertices: ", vertices)
-    
-    return trimesh.exchange.gltf.export_glb(
-        trimesh.Trimesh(
-            vertices=vertices,
-            faces=smplx_model.faces, 
-            vertex_colors=None,
-            process=False
-        )
-    )
+@lru_cache(maxsize=None)
+def load_smplx_model(gender: str) -> SMPLX:
+    return SMPLX(model_path=str(SMPLX_MODEL_PATH), gender=gender, ext="npz")
 
+
+@torch.no_grad()
+def get_smplx_mesh(betas: torch.Tensor, gender: str) -> bytes:
+    smplx_model = load_smplx_model(gender)
+    vertices = smplx_model(betas=betas).vertices[0].numpy()
+    vertices[:, 1] -= vertices[:, 1].min()  # stand on y = 0
+    mesh = trimesh.Trimesh(vertices=vertices, faces=smplx_model.faces, process=False)
+    return export_glb(trimesh.Scene(mesh))

@@ -1,57 +1,56 @@
+import base64
+import math
 
-from flask import Flask, request, send_file
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 
-import pandas as pd
-import io
-
-import torch
-import trimesh
-
-from lib.utils import predict_beta
-from lib.smplx import get_smplx_mesh
+from config.config import CORS_ORIGINS, HOST, PORT
+from lib.smplx import get_smplx_mesh, load_smplx_model
+from lib.utils import BetaPredictor
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=CORS_ORIGINS)
+
+predictor = BetaPredictor()
+for _gender in predictor.genders:
+    load_smplx_model(_gender)
 
 
-@app.route("/api/convert-measurements", methods=["POST", "GET"])
-
-def convert_measurements():
-
-    data = request.json
-    params = pd.DataFrame({
-        "height": [data["height"]],
-        "head circumference": [data["headCircumference"]],
-        "neck circumference": [data["neckCircumference"]],
-        "shoulder to crotch height": [data["shoulderToCrotchHeight"]],
-        "chest circumference": [data["chestCircumference"]],
-        "waist circumference": [data["waistCircumference"]],
-        "hip circumference": [data["hipCircumference"]],
-        "wrist right circumference": [data["wristCircumference"]],
-        "bicep right circumference": [data["bicepCircumference"]],
-        "forearm right circumference": [data["forearmCircumference"]],
-        "arm right length": [data["armLength"]],
-        "inside leg height": [data["insideLegHeight"]],
-        "thigh left circumference": [data["thighCircumference"]],
-        "calf left circumference": [data["calfCircumference"]],
-        "ankle left circumference": [data["ankleCircumference"]],
-        "shoulder breadth": [data["shoulderBreadth"]],
-        "weight": [data["weight"]],
-        "gender":"male",
+@app.get("/api/meta")
+def meta():
+    return jsonify({
+        "genders": predictor.genders,
+        "features": [{"key": f.key, "column": f.column, "mean": f.mean, "std": f.std} for f in predictor.features],
     })
 
-    predicted_betas = predict_beta(params)
 
-    return send_file(
-        io.BytesIO(get_smplx_mesh(predicted_betas)),
-        mimetype="application/octet-stream",
-        as_attachment=True,
-        download_name="mesh.glb",
-    )
+@app.post("/api/convert-measurements")
+def convert_measurements():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "expected a JSON object"}), 400
 
-    return {}
+    gender = data.get("gender")
+    if gender not in predictor.genders:
+        return jsonify({"error": f"gender must be one of {predictor.genders}"}), 400
+
+    measurements: dict[str, float] = {}
+    invalid = []
+    for f in predictor.features:
+        value = data.get(f.key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0:
+            measurements[f.key] = float(value)
+        else:
+            invalid.append(f.key)
+    if invalid:
+        return jsonify({"error": "missing or non-positive measurements", "fields": invalid}), 400
+
+    betas = predictor.predict(measurements, gender)
+    return jsonify({
+        "predicted_betas": betas[0].tolist(),
+        "mesh": base64.b64encode(get_smplx_mesh(betas, gender)).decode("ascii"),
+    })
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host=HOST, port=PORT)

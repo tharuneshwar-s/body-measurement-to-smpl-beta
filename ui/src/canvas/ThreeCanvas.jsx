@@ -1,176 +1,105 @@
 import { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
-import axios from 'axios';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'; // Import GLTFLoader
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-const ThreeCanvas = ({url}) => {
-    const canvasContainerRef = useRef(null);
-    const rendererRef = useRef(null);
+const ThreeCanvas = ({ glb }) => {
+    const containerRef = useRef(null);
     const sceneRef = useRef(null);
-    const cameraRef = useRef(null);
-    const controlsRef = useRef(null);
-
-    const material = new THREE.MeshPhysicalMaterial({
-        color: 0xffff,
-        emissive: 0xff89,
-    });
-    material.reflectivity = 0
-    material.transmission = 1.0
-    material.roughness = 0.2
-    material.metalness = 0
-    material.clearcoat = 0.3
-    material.clearcoatRoughness = 0.25
-    material.color = new THREE.Color(0xffffff)
-    material.ior = 1.2
-    material.thickness = 10.0
+    const bodyRef = useRef(null);
 
     useEffect(() => {
-        sceneRef.current = new THREE.Scene();
-        sceneRef.current.background = new THREE.Color(0xff9);
+        const container = containerRef.current;
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1f2430);
+        sceneRef.current = scene;
 
-        cameraRef.current = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 10000); // Adjusted far plane value
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 100);
+        camera.position.set(0, 1.1, 3.2);
 
-        rendererRef.current = new THREE.WebGLRenderer({ antialias: true });
-        rendererRef.current.physicallyCorrectLights = true;
-        // rendererRef.current.toneMapping = THREE.ACESFilmicToneMapping; // Use ACES tone mapping for HDR
-        rendererRef.current.outputEncoding = THREE.sRGBEncoding;
-        rendererRef.current.shadowMap.enabled = true;
-        rendererRef.current.shadowMap.type = THREE.PCFSoftShadowMap;
-        rendererRef.current.setPixelRatio(window.devicePixelRatio);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
 
-        cameraRef.current.position.z = 3;
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.target.set(0, 0.9, 0);
+        controls.enableDamping = true;
 
-        controlsRef.current = new OrbitControls(cameraRef.current, rendererRef.current.domElement);
-        controlsRef.current.rotateSpeed = 1.2;
-        controlsRef.current.zoomSpeed = 1.2;
-        controlsRef.current.panSpeed = 0.8;
-        controlsRef.current.enableDamping = true;
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.5));
+        const dirLight = new THREE.DirectionalLight(0xffffff, 2);
+        dirLight.position.set(-2, 5, 4);
+        dirLight.castShadow = true;
+        scene.add(dirLight);
 
-        const updateRendererSize = () => {
-            const width = canvasContainerRef.current.clientWidth;
-            const height = canvasContainerRef.current.clientHeight;
-            rendererRef.current.setSize(width, height);
-            cameraRef.current.aspect = width / height;
-            cameraRef.current.updateProjectionMatrix();
+        const floor = new THREE.Mesh(
+            new THREE.PlaneGeometry(20, 20),
+            new THREE.MeshStandardMaterial({ color: 0x3a4050 }),
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        const resize = () => {
+            const { clientWidth: w, clientHeight: h } = container;
+            renderer.setSize(w, h);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
         };
+        const observer = new ResizeObserver(resize);
+        observer.observe(container);
+        resize();
 
-        window.addEventListener('resize', updateRendererSize);
-
-        updateRendererSize();
-
-        const animate = () => {
-            requestAnimationFrame(animate);
-            controlsRef.current.update();
-            rendererRef.current.render(sceneRef.current, cameraRef.current);
-        };
-        
-        animate();
-
-        // Add lights
-        let hemiLight = new THREE.HemisphereLight(0xfff, 0xffff, 0.61);
-        hemiLight.position.set(0, 50, 0);
-        sceneRef.current.add(hemiLight);
-
-        // Floor
-        let floorGeometry = new THREE.PlaneGeometry(5000, 5000, 1, 1);
-        let floorMaterial = new THREE.MeshPhongMaterial({
-            color: 0xeeeeee,
-            shininess: 1
+        renderer.setAnimationLoop(() => {
+            controls.update();
+            renderer.render(scene, camera);
         });
 
-        let floor = new THREE.Mesh(floorGeometry, floorMaterial);
-        floor.rotation.x = -0.5 * Math.PI;
-        floor.receiveShadow = true;
-        floor.position.y = -1.9;
-        sceneRef.current.add(floor);
-
-        let dirLight = new THREE.DirectionalLight(0xffffff, 0.54);
-        dirLight.position.set(-1, 12, 8);
-        dirLight.castShadow = true;
-
-        sceneRef.current.add(dirLight);
-
         return () => {
-            window.removeEventListener('resize', updateRendererSize);
-            rendererRef.current.dispose();
-            material.dispose();
+            renderer.setAnimationLoop(null);
+            observer.disconnect();
+            controls.dispose();
+            renderer.dispose();
+            container.removeChild(renderer.domElement);
         };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-
-    const updateMesh = (glbBuffer) => {
-        sceneRef.current.remove(sceneRef.current.getObjectByName('mesh'));
-        console.log(sceneRef.current)
-        const loader = new GLTFLoader();
-        loader.parse(glbBuffer, '', (loadedGltf) => {
-            const mesh = loadedGltf.scene.children[0];
-            mesh.traverse(function (child) {
-                console.log(child.isMesh)
+    useEffect(() => {
+        if (!glb) return;
+        let cancelled = false;
+        new GLTFLoader().parse(glb, '', (gltf) => {
+            if (cancelled) return;
+            const material = new THREE.MeshStandardMaterial({ color: 0xd9b8a0, roughness: 0.6 });
+            gltf.scene.traverse((child) => {
                 if (child.isMesh) {
+                    child.material = material;
+                    child.geometry.computeVertexNormals();
                     child.castShadow = true;
-                    child.receiveShadow = true;
                 }
             });
-            mesh.name = 'mesh';
-            sceneRef.current.add(mesh);
-            rendererRef.current.render(sceneRef.current, cameraRef.current);
-            canvasContainerRef.current.append(rendererRef.current.domElement);
-        }, undefined, (error) => {
-            console.error(error);
-        });
-    };
+            const scene = sceneRef.current;
+            if (bodyRef.current) {
+                scene.remove(bodyRef.current);
+                bodyRef.current.traverse((child) => {
+                    if (child.isMesh) {
+                        child.geometry.dispose();
+                        child.material.dispose();
+                    }
+                });
+            }
+            bodyRef.current = gltf.scene;
+            scene.add(gltf.scene);
+        }, (error) => console.error(error));
+        return () => { cancelled = true; };
+    }, [glb]);
 
-    const getParam = () => {
-        const sliders = document.querySelectorAll('.slider');
-        
-        let params = {};
-        sliders.forEach(slider => {
-            params[slider.name] = parseFloat(slider.value);
-        });
-        return params;
-    }
-
-
-    const updateBodyMesh = () => {
-        const params = getParam();
-        axios.post('http://127.0.0.1:5000/'+url, params, { responseType: 'arraybuffer' })
-            .then(response => {
-                console.log(response.data)
-            
-                updateMesh(response.data);
-            }).catch(error => {
-                console.error("Error", error);
-            });
-    };
-
-
-    useEffect(() => {
-        document.querySelectorAll('.slider').forEach(slider => {
-            slider.addEventListener('change', updateBodyMesh);
-        });
-
-
-        return () => {
-            document.querySelectorAll('.slider').forEach(slider => {
-                slider.removeEventListener('change', updateBodyMesh);
-            });
-
-        };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
-    return <div id="canvas-container" ref={canvasContainerRef} style={{ width: '100%', height: '100vh' }} />;
+    return <div ref={containerRef} className="w-full h-full" />;
 };
+
 ThreeCanvas.propTypes = {
-    url: PropTypes.string.isRequired,
+    glb: PropTypes.instanceOf(ArrayBuffer),
 };
 
 export default ThreeCanvas;
-
-
-
-
-
