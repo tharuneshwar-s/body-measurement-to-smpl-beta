@@ -1,0 +1,18 @@
+{
+  "models": [
+    "smplx10",
+    "smplx300",
+    "mhr",
+    "anny",
+    "anny_local"
+  ],
+  "steps": 250,
+  "prior": 0.003,
+  "train_fits": 2048,
+  "train_models": [
+    "smplx10",
+    "mhr",
+    "anny",
+    "anny_local"
+  ]
+}

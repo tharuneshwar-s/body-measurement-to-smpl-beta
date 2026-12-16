@@ -1,0 +1,64 @@
+[
+  {
+    "model": "SMPL-X \u03b210",
+    "vertices": 10475,
+    "faces": 20908,
+    "shape_params": 10,
+    "download_fp16_MB": 0.9,
+    "shape_op": "template + \u03a3 \u03b2\u00b7blendshape (one matrix multiply, GPU-shader friendly)",
+    "decode_cpu_ms": 0.04,
+    "redistributable": false,
+    "licence": "SMPL-X licence: non-commercial research only, no redistribution",
+    "mlp_onnx_MB": 0.552
+  },
+  {
+    "model": "SMPL-X \u03b2300",
+    "vertices": 10475,
+    "faces": 20908,
+    "shape_params": 300,
+    "download_fp16_MB": 18.3,
+    "shape_op": "template + \u03a3 \u03b2\u00b7blendshape (one matrix multiply, GPU-shader friendly)",
+    "decode_cpu_ms": 1.51,
+    "redistributable": false,
+    "licence": "SMPL-X licence: non-commercial research only, no redistribution",
+    "mlp_onnx_MB": 0.838
+  },
+  {
+    "model": "Anny-6 (native mesh)",
+    "vertices": 13718,
+    "faces": 27420,
+    "shape_params": 6,
+    "blendshapes": 136,
+    "download_fp16_MB": 11.1,
+    "shape_op": "slider \u2192 blendshape weights (small interpolation), then template + \u03a3 w\u00b7blendshape",
+    "decode_cpu_ms": 3.37,
+    "redistributable": true,
+    "licence": "Apache-2.0 code, CC0 assets",
+    "mlp_onnx_MB": 0.548
+  },
+  {
+    "model": "Anny-260 (native mesh)",
+    "vertices": 13718,
+    "faces": 27420,
+    "shape_params": 260,
+    "blendshapes": 644,
+    "download_fp16_MB": 50.9,
+    "shape_op": "slider \u2192 blendshape weights (small interpolation), then template + \u03a3 w\u00b7blendshape",
+    "decode_cpu_ms": 28.72,
+    "redistributable": true,
+    "licence": "Apache-2.0 code, CC0 assets",
+    "mlp_onnx_MB": 0.799
+  },
+  {
+    "model": "MHR (LOD 1)",
+    "vertices": 18439,
+    "faces": 36874,
+    "shape_params": 54,
+    "download_fp16_MB": 5.3,
+    "shape_op": "identity blendshapes + skeleton scaling \u2192 linear blend skinning (needs the rig in JS)",
+    "decode_cpu_ms": 19.37,
+    "redistributable": true,
+    "licence": "Apache-2.0",
+    "mlp_onnx_MB": 0.595
+  }
+]
