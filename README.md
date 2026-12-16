@@ -1,86 +1,81 @@
 # body-measurement-to-smpl-beta
 
-Predicts the 10 SMPL-X shape parameters (betas) from 17 body measurements plus gender, and renders the resulting body mesh in the browser.
+Turn **height and weight** (plus waist, chest and hip if you know them) into a **3D body**, with every
+other measurement estimated and its typical error shown. Everything runs in the browser: no server,
+nothing uploaded.
 
-- **Server** (`server/`): Flask. A 3-layer MLP maps standardised measurements + one-hot gender to betas; SMPL-X turns the betas into a mesh returned as GLB.
-- **UI** (`ui/`): React + Vite + three.js. One slider per measurement, gender selector, live mesh and beta readout.
+- **Default body model: [Anny](https://github.com/naver/anny)** (NAVER; Apache-2.0 code, CC0 assets), so
+  the demo can be published as a static site.
+- **Optional SMPL-X**: works if you download the SMPL-X files yourself (see below).
+- **Children (2–17)**: Anny's age-aware body, starting from CDC growth-chart medians.
+- cm/kg or in/lb, measurement lines drawn on the body, GLB download.
 
-## Quick start
+How accurate it is, and why it is built this way: [`research/README.md`](research/README.md).
 
-### 1. SMPL-X model files
-
-SMPL-X can't be redistributed. Register at <https://smpl-x.is.tue.mpg.de>, download the SMPL-X model (v1.0 or v1.1, NPZ), and place the `.npz` files here:
-
-```
-server/models/body_models/smplx/
-  SMPLX_FEMALE.npz
-  SMPLX_MALE.npz
-  SMPLX_NEUTRAL.npz
-```
-
-Or point `SMPLX_MODEL_PATH` at a directory that contains them.
-
-### 2. Model weights
-
-The server expects these files in `server/models/`:
-
-| File | Content |
-| --- | --- |
-| `model_2_pth.pth` | MLP weights (19 inputs → 10 betas) |
-| `model_2_preprocessor.json` | Per-measurement mean/std and gender categories |
-
-Override the paths with `MODEL_PATH` / `PREPROCESSOR_PATH` if needed.
-
-### 3. Server
-
-Python 3.10–3.12:
-
-```bash
-cd server
-python -m venv .venv
-.venv/Scripts/activate        # Windows; use `source .venv/bin/activate` on Linux/macOS
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -r ../requirements.txt
-python app.py                 # http://127.0.0.1:5000
-```
-
-Environment variables: `HOST`, `PORT`, `CORS_ORIGINS` (comma-separated, default the Vite dev server), `SMPLX_MODEL_PATH`, `MODEL_PATH`, `PREPROCESSOR_PATH`.
-
-### 4. UI
+## Run it
 
 ```bash
 cd ui
 npm install
-cp .env.example .env          # optional; set VITE_API_URL if the server is elsewhere
-npm run dev                   # http://localhost:5173
+npm run dev            # http://localhost:5173
 ```
 
-## API
+The body model bundle (`ui/public/models/anny.bin`, 12 MB) is committed, so nothing else is needed.
 
-`GET /api/meta` returns the measurement keys with their training mean/std, and the supported genders.
+### Optional: SMPL-X
 
-`POST /api/convert-measurements`
+SMPL-X is licensed by MPI-IS for non-commercial research and can't be redistributed, so it's never
+shipped. Register at <https://smpl-x.is.tue.mpg.de>, download **SMPL-X v1.1 (NPZ)**, then either:
 
-```json
-{
-  "gender": "female",
-  "height": 165, "headCircumference": 56, "neckCircumference": 33,
-  "shoulderToCrotchHeight": 61, "chestCircumference": 92, "waistCircumference": 72,
-  "hipCircumference": 98, "wristCircumference": 15.5, "bicepCircumference": 27,
-  "forearmCircumference": 23.5, "armLength": 51, "insideLegHeight": 76,
-  "thighCircumference": 53, "calfCircumference": 35, "ankleCircumference": 22,
-  "shoulderBreadth": 30, "weight": 60
-}
+- **Local**: put `SMPLX_MALE.npz` and `SMPLX_FEMALE.npz` in `server/models/body_models/smplx/` (or set
+  `SMPLX_MODEL_PATH`). `npm run dev`, or `python serve.py` after `npm run build`, serves them to the app
+  and the **SMPL-X** button loads them directly.
+- **Any deployment** (including the public demo): click **SMPL-X** and pick the two `.npz` files. They
+  are read in your browser and never uploaded.
+
+SMPL-X mode fits the 10 betas to your measurements. It uses no learned starting guess and no
+tape-measure correction (both would be derived from SMPL-X), and has no child mode.
+
+### Build and serve
+
+```bash
+cd ui && npm run build && cd ..
+python serve.py        # http://127.0.0.1:8000, standard library only
 ```
 
-Lengths are in cm and weight is in kg. The response is `{ "predicted_betas": [10 floats], "mesh": "<base64 GLB>" }`. A missing, non-numeric or non-positive measurement returns 400 with the offending `fields`.
+`ui/dist/` is a static site. To deploy it as a Hugging Face **static** Space, copy `ui/dist/*` into the
+Space repository (`ui/public/README.md` becomes the Space card).
 
-## Limitations
+## How it works
 
-- The MLP was trained on 438 samples. Inputs far from the training distribution (the UI limits sliders to mean ± 3σ) give unreliable shapes.
-- All 17 measurements are required.
-- Accuracy hasn't been measured yet: there's no table of how far the measurements of the predicted mesh are from the input, in mm.
+```mermaid
+flowchart LR
+  I[Any subset of 17 measurements<br/>+ sex, or child age] --> M[Masked MLP<br/>first guess]
+  M --> F[Levenberg–Marquardt fit<br/>of Anny's 6 sliders]
+  F --> C[Tape-measure correction<br/>learned on ANSUR II]
+  C --> O[Body + every measurement<br/>+ typical error]
+```
 
-## License
+- **Measurements** follow [SMPL-Anthropometry](https://github.com/DavidBoja/SMPL-Anthropometry): lengths
+  between landmark points, circumferences as the convex hull of a plane cut through a body part, weight
+  from mesh volume. They were transferred to Anny's own mesh and checked against the SMPL-X-layout
+  reference (`research/scripts/web_check.py`).
+- **Fitting** happens in a Web Worker: finite-difference Jacobian on only the vertices the measurements
+  read, analytic gradient for weight. A fit usually takes 0.3–0.8 s; rare hard cases take up to about 2 s.
+- **The engine** (`ui/src/engine/`) mirrors the Python reference `research/bodybench/web.py`.
+  `npm run check:engine` compares them.
 
-Code: MIT (see `LICENSE`). The SMPL-X model has its own non-commercial license from MPI-IS.
+## Repository
+
+```
+ui/                  web app (React, three.js); ui/src/engine = body model, measurements, fitting
+ui/public/models/    Anny bundle generated by research/scripts/export_web.py
+research/            model comparison, accuracy evaluation, bundle export
+serve.py             optional local server (serves your own SMPL-X files)
+```
+
+## Licence
+
+Code: MIT (`LICENSE`). Anny: Apache-2.0 code, CC0 assets. CDC growth charts: public domain. SMPL-X: MPI-IS
+non-commercial licence, not included. The research uses BodyM (CC BY-NC 4.0) for evaluation only; nothing
+in the app is trained on it.

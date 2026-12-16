@@ -1,6 +1,0 @@
-flask>=3.0
-flask-cors>=4.0
-numpy
-smplx>=0.1.28
-torch>=2.2
-trimesh>=4.0

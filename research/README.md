@@ -151,6 +151,35 @@ That isn't done yet.
 5. **Children:** Anny is the only model that covers them. It's plausible for height, but its teenage
    girls run small and its boys stocky. Label child results as approximate.
 
+## The web app built from this
+
+The app (`../ui`) ships **Anny-6 on Anny's own mesh** (no SMPL-X data, no non-commercial mapping), a
+masked MLP as the first guess, a Levenberg–Marquardt fit in the browser, and the ANSUR calibration.
+`scripts/build_web.py` rebuilds and evaluates it; the evaluation runs the **shipped JavaScript engine**
+(`ui/scripts/evaluate.mjs`) on the same Q2 people. Results in `results/web_eval.json`:
+
+| Held-out error, mean of lengths/circumferences (mm) | ANSUR raw | ANSUR calibrated | BodyM raw |
+|---|---|---|---|
+| height + weight | 38.0 | **18.5** | 26.5 |
+| + waist | 38.2 | **19.5** | 27.7 |
+| + chest + hip | 36.2 | **17.2** | 23.0 |
+
+- Same level as the research Anny-6 rows (calibrated 18.2 / 19.2 / 17.2 mm), so moving to the native mesh
+  and the browser fitter costs nothing measurable.
+- The calibration is learned on ANSUR's tape conventions, so it makes BodyM *worse* (about 38 mm): BodyM
+  uses scan-based definitions. The app shows the ANSUR numbers and says so.
+- The native-mesh measurements agree with the SMPL-X-layout reference within 1–2 mm for most
+  circumferences; neck (≈10 mm), hip (≈9 mm), thigh and calf (≈6 mm) differ because the body parts don't
+  map one-to-one (`results/web_check.json`). The calibration absorbs these fixed offsets.
+- Gender is fixed to the chosen sex during the fit. Left free, it traded off against the other sliders
+  and the result could jump by several centimetres between nearly identical inputs.
+- Speed (one CPU core, Node): 0.24 s median and 0.5 s worst over 32 test fits (`engine-check.mjs`).
+  During the evaluation, with 11 fits running in parallel, the medians were 0.4–0.65 s and the slowest
+  fit 2.4 s (`timing_single_thread` in `web_eval.json`). In the browser, observed fits took 0.3–0.8 s.
+- Children: started from Anny's age-conditioned sliders and fitted to the entered height and weight,
+  so CDC medians are reproduced within 5 mm and 0.05 kg at every age 2–17. Their other measurements
+  have no ground truth and stay approximate.
+
 ## Limitations
 
 - ANSUR is US military personnel aged 17–58, not the general population. BodyM's measurements come from
@@ -192,6 +221,7 @@ python scripts/run_q2.py --prior 1.0   # ~2 h
 python scripts/run_children.py
 python scripts/run_browser.py
 python scripts/make_report.py     # figures/ and results/tables.md
+python scripts/build_web.py       # web app bundle + its evaluation (~20 min on CPU)
 ```
 
 Code layout: `bodybench/measure.py` (differentiable measurements), `models.py` (SMPL-X / MHR / Anny

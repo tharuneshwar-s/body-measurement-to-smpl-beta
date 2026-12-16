@@ -1,0 +1,264 @@
+{
+ "export": {
+  "landmark_err_mm_max": {
+   "HEAD_TOP": 0.0,
+   "HEAD_LEFT_TEMPLE": 0.0,
+   "NECK_ADAM_APPLE": 0.0,
+   "LEFT_HEEL": 0.0,
+   "RIGHT_HEEL": 0.0,
+   "LEFT_NIPPLE": 0.0,
+   "RIGHT_NIPPLE": 0.0,
+   "SHOULDER_TOP": 0.0,
+   "INSEAM_POINT": 0.0,
+   "BELLY_BUTTON": 0.0,
+   "BACK_BELLY_BUTTON": 0.0,
+   "PUBIC_BONE": 0.0,
+   "RIGHT_WRIST": 0.0,
+   "RIGHT_BICEP": 0.0,
+   "RIGHT_FOREARM": 0.0,
+   "LEFT_SHOULDER": 0.0,
+   "RIGHT_SHOULDER": 0.0,
+   "LOW_LEFT_HIP": 0.0,
+   "LEFT_THIGH": 0.0,
+   "LEFT_CALF": 0.0,
+   "LEFT_ANKLE": 0.0
+  },
+  "normal_angle_deg_mean": {
+   "head": 1.6,
+   "neck": 2.95,
+   "chest": 1.6,
+   "waist": 1.6,
+   "hip": 1.6,
+   "wrist": 4.58,
+   "bicep": 1.69,
+   "forearm": 4.58,
+   "thigh": 1.6,
+   "calf": 1.6,
+   "ankle": 1.6
+  },
+  "circumference_mean_abs_mm_vs_reference": {
+   "head": 1.0,
+   "neck": 10.31,
+   "chest": 1.89,
+   "waist": 1.49,
+   "hip": 9.7,
+   "wrist": 1.42,
+   "bicep": 3.98,
+   "forearm": 2.06,
+   "thigh": 5.33,
+   "calf": 6.42,
+   "ankle": 2.63
+  },
+  "bones": {
+   "head": [
+    "head"
+   ],
+   "neck": [
+    "neck01",
+    "neck02"
+   ],
+   "chest": [
+    "spine02",
+    "spine01"
+   ],
+   "waist": [
+    "pelvis.L",
+    "pelvis.R",
+    "spine05",
+    "spine04",
+    "spine03"
+   ],
+   "hip": [
+    "upperleg01.L",
+    "upperleg01.R",
+    "spine04"
+   ],
+   "wrist": [
+    "lowerarm01.R",
+    "lowerarm02.R",
+    "wrist.R",
+    "finger1-1.R",
+    "finger1-2.R",
+    "finger1-3.R",
+    "metacarpal1.R",
+    "metacarpal2.R",
+    "metacarpal3.R",
+    "metacarpal4.R"
+   ],
+   "bicep": [
+    "upperarm01.R",
+    "upperarm02.R"
+   ],
+   "forearm": [
+    "lowerarm01.R",
+    "lowerarm02.R",
+    "wrist.R"
+   ],
+   "thigh": [
+    "upperleg01.L",
+    "upperleg02.L"
+   ],
+   "calf": [
+    "lowerleg01.L",
+    "lowerleg02.L"
+   ],
+   "ankle": [
+    "lowerleg01.L",
+    "lowerleg02.L"
+   ]
+  },
+  "normal_bones": {
+   "head": [
+    "root",
+    "neck02"
+   ],
+   "neck": [
+    "spine04",
+    "head"
+   ],
+   "chest": [
+    "root",
+    "neck02"
+   ],
+   "waist": [
+    "root",
+    "neck02"
+   ],
+   "hip": [
+    "root",
+    "neck02"
+   ],
+   "wrist": [
+    "wrist.R",
+    "lowerarm01.R"
+   ],
+   "bicep": [
+    "shoulder01.R",
+    "lowerarm01.R"
+   ],
+   "forearm": [
+    "lowerarm01.R",
+    "wrist.R"
+   ],
+   "thigh": [
+    "root",
+    "neck02"
+   ],
+   "calf": [
+    "root",
+    "neck02"
+   ],
+   "ankle": [
+    "root",
+    "neck02"
+   ]
+  }
+ },
+ "parity": {
+  "coeff_max_abs": 2.5973918238442195e-08,
+  "vertex_max_abs_mm": 9.078063634149203e-05
+ },
+ "agreement": {
+  "height": {
+   "mean_abs": 0.0,
+   "bias": -0.0,
+   "corr": 1.0
+  },
+  "head": {
+   "mean_abs": 0.97,
+   "bias": -0.89,
+   "corr": 0.99975
+  },
+  "neck": {
+   "mean_abs": 10.61,
+   "bias": 6.83,
+   "corr": 0.98259
+  },
+  "shoulder_crotch": {
+   "mean_abs": 0.0,
+   "bias": -0.0,
+   "corr": 1.0
+  },
+  "chest": {
+   "mean_abs": 2.21,
+   "bias": 1.59,
+   "corr": 0.9999
+  },
+  "waist": {
+   "mean_abs": 1.39,
+   "bias": 1.32,
+   "corr": 0.99998
+  },
+  "hip": {
+   "mean_abs": 8.67,
+   "bias": 7.21,
+   "corr": 0.99882
+  },
+  "wrist": {
+   "mean_abs": 1.38,
+   "bias": -1.37,
+   "corr": 0.99982
+  },
+  "bicep": {
+   "mean_abs": 4.08,
+   "bias": 4.08,
+   "corr": 0.99993
+  },
+  "forearm": {
+   "mean_abs": 2.05,
+   "bias": 2.05,
+   "corr": 0.99998
+  },
+  "arm": {
+   "mean_abs": 0.0,
+   "bias": -0.0,
+   "corr": 1.0
+  },
+  "inside_leg": {
+   "mean_abs": 0.0,
+   "bias": -0.0,
+   "corr": 1.0
+  },
+  "thigh": {
+   "mean_abs": 5.74,
+   "bias": 5.74,
+   "corr": 0.99984
+  },
+  "calf": {
+   "mean_abs": 6.76,
+   "bias": 6.76,
+   "corr": 0.99981
+  },
+  "ankle": {
+   "mean_abs": 2.64,
+   "bias": 2.64,
+   "corr": 0.99972
+  },
+  "shoulder_breadth": {
+   "mean_abs": 0.0,
+   "bias": -0.0,
+   "corr": 1.0
+  },
+  "weight": {
+   "mean_abs": 0.49,
+   "bias": 0.49,
+   "corr": 1.0
+  }
+ },
+ "band_max_abs_mm": {
+  "head": 0.0,
+  "neck": 0.0,
+  "chest": 0.0,
+  "waist": 0.0,
+  "hip": 0.0,
+  "wrist": 0.0,
+  "bicep": 0.0,
+  "forearm": 0.0,
+  "thigh": 0.0,
+  "calf": 0.0,
+  "ankle": 0.0
+ },
+ "measure_ms": 24.75883800012525,
+ "fit_s": 2.26761060001445,
+ "fit_calls": 57.79999999999999
+}
