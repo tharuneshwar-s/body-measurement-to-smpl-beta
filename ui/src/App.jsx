@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BodyView from "./canvas/BodyView";
-import MeasurementInput from "./components/MeasurementInput";
+import MeasurementSlider from "./components/MeasurementSlider";
 import ResultsPanel from "./components/ResultsPanel";
 import { EngineClient } from "./engine/client";
 import { MEASUREMENTS, OTHERS, PRIMARY, SUGGESTED, cdcMedian, cdcPercentile } from "./lib/measurements";
 import { buildRows } from "./lib/results";
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models`;
-const REPO = "https://github.com/THARUNESHWAR-369/body-measurement-to-smpl-beta";
+const REPO = "https://github.com/tharuneshwar-s/body-measurement-to-smpl-beta";
 const ADULT_DEFAULTS = [{ height: 176, weight: 80 }, { height: 163, weight: 65 }];
 const DEBOUNCE_MS = 120;
 const emptyValues = () => Object.fromEntries(MEASUREMENTS.map((m) => [m, null]));
@@ -117,6 +117,12 @@ export default function App() {
     URL.revokeObjectURL(a.href);
   };
 
+  const estimates = useMemo(() => Object.fromEntries((rows ?? []).map((r) => [r.m, r.value])), [rows]);
+  const slider = (m, required = false) => (
+    <MeasurementSlider key={m} name={m} value={values[m]} estimate={estimates[m]} units={units} required={required}
+      onChange={setValue} onFocus={setHighlight} />
+  );
+
   const percentile = (q) => (isChild && values[q] != null
     ? Math.round(cdcPercentile(manifest.cdc, q, years, sex, values[q])) : null);
   const localFound = Object.keys(smplx.available).length > 0;
@@ -182,12 +188,9 @@ export default function App() {
             <div className="mb-3 rounded bg-slate-50 p-2 text-sm">
               <label className="flex items-center gap-2">
                 <span className="flex-1">Age (years)</span>
-                <input type="number" min="2" max="17" step="0.5" value={years}
-                  className="w-20 rounded border border-slate-300 px-2 py-1 text-right"
-                  onChange={(e) => {
-                    const y = Math.min(Math.max(parseFloat(e.target.value) || 2, 2), 17);
-                    setYears(y);
-                  }} />
+                <input type="range" min="2" max="17" step="0.5" value={years} aria-label="Age (years)"
+                  className="w-32 accent-slate-900" onChange={(e) => setYears(parseFloat(e.target.value))} />
+                <span className="w-8 text-right tabular-nums">{years}</span>
               </label>
               <button type="button" className="mt-1 text-xs text-blue-700 hover:underline"
                 onClick={() => typicalForChild(years, sex)}>Use typical height and weight for this age (CDC)</button>
@@ -201,26 +204,22 @@ export default function App() {
           <h2 className="mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Required</h2>
           {PRIMARY.map((m) => (
             <div key={m}>
-              <MeasurementInput name={m} value={values[m]} units={units} required onChange={setValue}
-                onFocus={setHighlight} />
+              {slider(m, true)}
               {percentile(m) != null && (
                 <p className="-mt-1 mb-1 text-right text-xs text-slate-500">{percentile(m)}th percentile for age (CDC)</p>
               )}
             </div>
           ))}
           <h2 className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Recommended</h2>
-          {SUGGESTED.map((m) => (
-            <MeasurementInput key={m} name={m} value={values[m]} units={units} onChange={setValue} onFocus={setHighlight} />
-          ))}
+          {SUGGESTED.map((m) => slider(m))}
           <button type="button" className="mt-3 text-sm text-blue-700 hover:underline" onClick={() => setShowMore((s) => !s)}>
             {showMore ? "Hide other measurements" : `More measurements (${OTHERS.length})`}
           </button>
-          {showMore && OTHERS.map((m) => (
-            <MeasurementInput key={m} name={m} value={values[m]} units={units} onChange={setValue} onFocus={setHighlight} />
-          ))}
+          {showMore && OTHERS.map((m) => slider(m))}
           <p className="mt-4 text-xs text-slate-500">
             Height and weight alone fix the overall size; adding waist, chest and hip makes the estimates of the other
-            measurements more accurate. Hover a field to highlight where it is measured.
+            measurements more accurate. Tick an optional measurement (or drag it) to use it; unticked sliders follow
+            the body’s estimate. Hover a slider to highlight where it is measured.
           </p>
         </section>
 

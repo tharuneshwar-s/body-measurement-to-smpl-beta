@@ -15,5 +15,5 @@ Enter height and weight (plus waist, chest and hip if you have them) and get a 3
 measurement estimated, each with its typical error. Runs entirely in the browser: no server, nothing uploaded.
 
 - Body model: [Anny](https://github.com/naver/anny) (NAVER; Apache-2.0 code, CC0 assets).
-- Accuracy, method and limitations: [research write-up](https://github.com/THARUNESHWAR-369/body-measurement-to-smpl-beta/blob/main/research/README.md).
-- Source: [GitHub](https://github.com/THARUNESHWAR-369/body-measurement-to-smpl-beta).
+- Accuracy, method and limitations: [research write-up](https://github.com/tharuneshwar-s/body-measurement-to-smpl-beta/blob/main/research/README.md).
+- Source: [GitHub](https://github.com/tharuneshwar-s/body-measurement-to-smpl-beta).

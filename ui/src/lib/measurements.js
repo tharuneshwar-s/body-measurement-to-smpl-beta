@@ -38,6 +38,14 @@ export const PRIMARY = ["height", "weight"];
 export const SUGGESTED = ["waist", "chest", "hip"];
 export const OTHERS = MEASUREMENTS.filter((m) => !PRIMARY.includes(m) && !SUGGESTED.includes(m));
 
+/** Slider ranges (cm / kg): ANSUR II adults' 0–100th percentile widened down to 2-year-olds. */
+export const RANGES = {
+  height: [80, 210], head: [44, 66], neck: [20, 55], shoulder_crotch: [30, 80], chest: [45, 150],
+  waist: [40, 145], hip: [45, 140], wrist: [10, 24], bicep: [14, 52], forearm: [14, 42], arm: [25, 75],
+  inside_leg: [30, 100], thigh: [25, 90], calf: [18, 55], ankle: [12, 32], shoulder_breadth: [20, 52],
+  weight: [10, 160],
+};
+
 const CM_PER_IN = 2.54;
 const KG_PER_LB = 0.45359237;
 
