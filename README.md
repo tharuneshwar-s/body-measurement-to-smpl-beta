@@ -4,11 +4,13 @@ Turn **height and weight** (plus waist, chest and hip if you know them) into a *
 other measurement estimated and its typical error shown. Everything runs in the browser: no server,
 nothing uploaded.
 
+![Dragging the height, weight and waist sliders, then child mode across ages](samples/demo.gif)
+
 - **Default body model: [Anny](https://github.com/naver/anny)** (NAVER; Apache-2.0 code, CC0 assets), so
   the demo can be published as a static site.
 - **Optional SMPL-X**: works if you download the SMPL-X files yourself (see below).
 - **Children (2–17)**: Anny's age-aware body, starting from CDC growth-chart medians.
-- cm/kg or in/lb, measurement lines drawn on the body, GLB download.
+- Sliders for every measurement, cm/kg or in/lb, measurement lines drawn on the body, GLB download.
 
 How accurate it is, and why it is built this way: [`research/README.md`](research/README.md).
 
