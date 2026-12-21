@@ -1,0 +1,1948 @@
+{
+  "density_kg_m3": [
+    1004.375244140625,
+    987.7925415039062
+  ],
+  "prior": [
+    {
+      "age": 2,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        81.8,
+        87.1,
+        92.5
+      ],
+      "cdc_height_p5_p50_p95": [
+        80.7,
+        86.5,
+        92.2
+      ],
+      "anny_weight_p5_p50_p95": [
+        7.9,
+        10.6,
+        13.6
+      ],
+      "cdc_weight_p5_p50_p95": [
+        10.6,
+        12.7,
+        15.2
+      ]
+    },
+    {
+      "age": 2,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        79.6,
+        84.0,
+        87.7
+      ],
+      "cdc_height_p5_p50_p95": [
+        79.3,
+        85.0,
+        90.7
+      ],
+      "anny_weight_p5_p50_p95": [
+        7.8,
+        9.7,
+        12.2
+      ],
+      "cdc_weight_p5_p50_p95": [
+        10.2,
+        12.1,
+        14.6
+      ]
+    },
+    {
+      "age": 3,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        91.0,
+        96.6,
+        101.7
+      ],
+      "cdc_height_p5_p50_p95": [
+        88.6,
+        94.6,
+        101.3
+      ],
+      "anny_weight_p5_p50_p95": [
+        11.2,
+        13.8,
+        17.5
+      ],
+      "cdc_weight_p5_p50_p95": [
+        12.0,
+        14.3,
+        17.3
+      ]
+    },
+    {
+      "age": 3,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        86.8,
+        91.9,
+        97.8
+      ],
+      "cdc_height_p5_p50_p95": [
+        87.3,
+        93.6,
+        100.2
+      ],
+      "anny_weight_p5_p50_p95": [
+        10.0,
+        12.0,
+        15.5
+      ],
+      "cdc_weight_p5_p50_p95": [
+        11.5,
+        13.8,
+        17.1
+      ]
+    },
+    {
+      "age": 4,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        96.2,
+        103.0,
+        110.7
+      ],
+      "cdc_height_p5_p50_p95": [
+        95.1,
+        101.9,
+        108.9
+      ],
+      "anny_weight_p5_p50_p95": [
+        13.6,
+        16.6,
+        20.6
+      ],
+      "cdc_weight_p5_p50_p95": [
+        13.5,
+        16.1,
+        20.0
+      ]
+    },
+    {
+      "age": 4,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        92.2,
+        98.4,
+        104.7
+      ],
+      "cdc_height_p5_p50_p95": [
+        93.5,
+        100.5,
+        107.8
+      ],
+      "anny_weight_p5_p50_p95": [
+        12.1,
+        14.4,
+        18.8
+      ],
+      "cdc_weight_p5_p50_p95": [
+        13.0,
+        15.7,
+        20.1
+      ]
+    },
+    {
+      "age": 5,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        102.2,
+        109.9,
+        117.1
+      ],
+      "cdc_height_p5_p50_p95": [
+        101.0,
+        108.6,
+        116.2
+      ],
+      "anny_weight_p5_p50_p95": [
+        15.4,
+        19.6,
+        25.1
+      ],
+      "cdc_weight_p5_p50_p95": [
+        15.1,
+        18.3,
+        23.2
+      ]
+    },
+    {
+      "age": 5,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        98.1,
+        104.4,
+        111.3
+      ],
+      "cdc_height_p5_p50_p95": [
+        99.9,
+        107.4,
+        115.5
+      ],
+      "anny_weight_p5_p50_p95": [
+        13.8,
+        16.8,
+        22.3
+      ],
+      "cdc_weight_p5_p50_p95": [
+        14.6,
+        17.8,
+        23.5
+      ]
+    },
+    {
+      "age": 6,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        107.9,
+        115.9,
+        125.1
+      ],
+      "cdc_height_p5_p50_p95": [
+        106.8,
+        115.1,
+        123.3
+      ],
+      "anny_weight_p5_p50_p95": [
+        17.6,
+        22.5,
+        28.2
+      ],
+      "cdc_weight_p5_p50_p95": [
+        16.8,
+        20.6,
+        26.7
+      ]
+    },
+    {
+      "age": 6,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        103.0,
+        110.6,
+        119.1
+      ],
+      "cdc_height_p5_p50_p95": [
+        106.3,
+        114.4,
+        123.3
+      ],
+      "anny_weight_p5_p50_p95": [
+        15.6,
+        19.4,
+        25.3
+      ],
+      "cdc_weight_p5_p50_p95": [
+        16.3,
+        20.1,
+        27.1
+      ]
+    },
+    {
+      "age": 7,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        113.9,
+        122.8,
+        132.1
+      ],
+      "cdc_height_p5_p50_p95": [
+        112.7,
+        121.5,
+        130.4
+      ],
+      "anny_weight_p5_p50_p95": [
+        20.3,
+        26.2,
+        34.4
+      ],
+      "cdc_weight_p5_p50_p95": [
+        18.6,
+        23.0,
+        30.6
+      ]
+    },
+    {
+      "age": 7,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        109.2,
+        117.5,
+        126.4
+      ],
+      "cdc_height_p5_p50_p95": [
+        112.6,
+        121.2,
+        130.7
+      ],
+      "anny_weight_p5_p50_p95": [
+        18.0,
+        22.7,
+        31.2
+      ],
+      "cdc_weight_p5_p50_p95": [
+        18.1,
+        22.6,
+        31.1
+      ]
+    },
+    {
+      "age": 8,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        119.5,
+        129.3,
+        138.8
+      ],
+      "cdc_height_p5_p50_p95": [
+        118.4,
+        127.6,
+        137.3
+      ],
+      "anny_weight_p5_p50_p95": [
+        22.5,
+        28.9,
+        38.5
+      ],
+      "cdc_weight_p5_p50_p95": [
+        20.5,
+        25.5,
+        34.9
+      ]
+    },
+    {
+      "age": 8,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        115.2,
+        124.2,
+        133.8
+      ],
+      "cdc_height_p5_p50_p95": [
+        118.1,
+        127.4,
+        137.4
+      ],
+      "anny_weight_p5_p50_p95": [
+        20.6,
+        25.7,
+        35.8
+      ],
+      "cdc_weight_p5_p50_p95": [
+        20.0,
+        25.5,
+        35.8
+      ]
+    },
+    {
+      "age": 9,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        123.6,
+        133.7,
+        143.9
+      ],
+      "cdc_height_p5_p50_p95": [
+        123.4,
+        133.3,
+        143.6
+      ],
+      "anny_weight_p5_p50_p95": [
+        24.5,
+        31.8,
+        44.9
+      ],
+      "cdc_weight_p5_p50_p95": [
+        22.5,
+        28.4,
+        39.9
+      ]
+    },
+    {
+      "age": 9,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        120.3,
+        129.6,
+        139.8
+      ],
+      "cdc_height_p5_p50_p95": [
+        122.9,
+        132.7,
+        143.3
+      ],
+      "anny_weight_p5_p50_p95": [
+        22.2,
+        28.3,
+        40.1
+      ],
+      "cdc_weight_p5_p50_p95": [
+        22.1,
+        28.8,
+        41.3
+      ]
+    },
+    {
+      "age": 10,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        126.5,
+        138.1,
+        151.2
+      ],
+      "cdc_height_p5_p50_p95": [
+        127.8,
+        138.4,
+        149.4
+      ],
+      "anny_weight_p5_p50_p95": [
+        25.1,
+        33.7,
+        49.4
+      ],
+      "cdc_weight_p5_p50_p95": [
+        24.7,
+        31.8,
+        45.6
+      ]
+    },
+    {
+      "age": 10,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        124.4,
+        135.4,
+        146.0
+      ],
+      "cdc_height_p5_p50_p95": [
+        127.1,
+        137.8,
+        149.1
+      ],
+      "anny_weight_p5_p50_p95": [
+        24.1,
+        31.7,
+        44.3
+      ],
+      "cdc_weight_p5_p50_p95": [
+        24.6,
+        32.7,
+        47.6
+      ]
+    },
+    {
+      "age": 11,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        132.1,
+        143.0,
+        156.8
+      ],
+      "cdc_height_p5_p50_p95": [
+        132.0,
+        143.3,
+        155.1
+      ],
+      "anny_weight_p5_p50_p95": [
+        27.2,
+        35.9,
+        54.6
+      ],
+      "cdc_weight_p5_p50_p95": [
+        27.3,
+        35.7,
+        52.0
+      ]
+    },
+    {
+      "age": 11,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        129.8,
+        141.5,
+        152.5
+      ],
+      "cdc_height_p5_p50_p95": [
+        131.9,
+        143.7,
+        155.8
+      ],
+      "anny_weight_p5_p50_p95": [
+        25.1,
+        34.6,
+        51.2
+      ],
+      "cdc_weight_p5_p50_p95": [
+        27.6,
+        37.0,
+        54.4
+      ]
+    },
+    {
+      "age": 12,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        138.0,
+        150.2,
+        164.8
+      ],
+      "cdc_height_p5_p50_p95": [
+        136.9,
+        148.8,
+        161.3
+      ],
+      "anny_weight_p5_p50_p95": [
+        30.4,
+        40.5,
+        63.1
+      ],
+      "cdc_weight_p5_p50_p95": [
+        30.3,
+        40.3,
+        58.7
+      ]
+    },
+    {
+      "age": 12,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        133.6,
+        145.2,
+        156.5
+      ],
+      "cdc_height_p5_p50_p95": [
+        138.6,
+        150.9,
+        162.9
+      ],
+      "anny_weight_p5_p50_p95": [
+        28.3,
+        38.5,
+        56.7
+      ],
+      "cdc_weight_p5_p50_p95": [
+        30.9,
+        41.5,
+        61.1
+      ]
+    },
+    {
+      "age": 13,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        144.8,
+        157.2,
+        169.8
+      ],
+      "cdc_height_p5_p50_p95": [
+        143.0,
+        155.8,
+        168.8
+      ],
+      "anny_weight_p5_p50_p95": [
+        34.0,
+        46.5,
+        73.1
+      ],
+      "cdc_weight_p5_p50_p95": [
+        33.9,
+        45.4,
+        65.5
+      ]
+    },
+    {
+      "age": 13,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        136.0,
+        148.3,
+        161.6
+      ],
+      "cdc_height_p5_p50_p95": [
+        145.4,
+        157.0,
+        168.3
+      ],
+      "anny_weight_p5_p50_p95": [
+        29.1,
+        41.7,
+        62.1
+      ],
+      "cdc_weight_p5_p50_p95": [
+        34.3,
+        45.7,
+        67.1
+      ]
+    },
+    {
+      "age": 14,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        151.1,
+        164.0,
+        178.6
+      ],
+      "cdc_height_p5_p50_p95": [
+        150.0,
+        163.5,
+        176.5
+      ],
+      "anny_weight_p5_p50_p95": [
+        39.0,
+        52.3,
+        84.1
+      ],
+      "cdc_weight_p5_p50_p95": [
+        38.1,
+        50.8,
+        72.2
+      ]
+    },
+    {
+      "age": 14,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        139.9,
+        151.8,
+        164.7
+      ],
+      "cdc_height_p5_p50_p95": [
+        149.5,
+        160.3,
+        171.2
+      ],
+      "anny_weight_p5_p50_p95": [
+        31.9,
+        45.0,
+        67.2
+      ],
+      "cdc_weight_p5_p50_p95": [
+        37.7,
+        49.2,
+        72.0
+      ]
+    },
+    {
+      "age": 15,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        157.8,
+        170.6,
+        182.9
+      ],
+      "cdc_height_p5_p50_p95": [
+        156.2,
+        169.7,
+        182.1
+      ],
+      "anny_weight_p5_p50_p95": [
+        43.0,
+        58.5,
+        87.3
+      ],
+      "cdc_weight_p5_p50_p95": [
+        42.6,
+        56.1,
+        78.3
+      ]
+    },
+    {
+      "age": 15,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        142.6,
+        154.7,
+        166.3
+      ],
+      "cdc_height_p5_p50_p95": [
+        151.2,
+        161.8,
+        172.5
+      ],
+      "anny_weight_p5_p50_p95": [
+        34.5,
+        48.1,
+        69.6
+      ],
+      "cdc_weight_p5_p50_p95": [
+        40.6,
+        51.9,
+        75.6
+      ]
+    },
+    {
+      "age": 16,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        164.2,
+        176.6,
+        192.3
+      ],
+      "cdc_height_p5_p50_p95": [
+        160.5,
+        173.4,
+        185.3
+      ],
+      "anny_weight_p5_p50_p95": [
+        49.2,
+        65.7,
+        95.5
+      ],
+      "cdc_weight_p5_p50_p95": [
+        47.0,
+        60.7,
+        83.9
+      ]
+    },
+    {
+      "age": 16,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        146.2,
+        158.0,
+        170.8
+      ],
+      "cdc_height_p5_p50_p95": [
+        151.9,
+        162.5,
+        173.2
+      ],
+      "anny_weight_p5_p50_p95": [
+        36.5,
+        52.0,
+        74.8
+      ],
+      "cdc_weight_p5_p50_p95": [
+        42.8,
+        53.8,
+        77.9
+      ]
+    },
+    {
+      "age": 17,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        164.6,
+        176.4,
+        190.3
+      ],
+      "cdc_height_p5_p50_p95": [
+        162.9,
+        175.2,
+        186.9
+      ],
+      "anny_weight_p5_p50_p95": [
+        51.0,
+        67.6,
+        99.8
+      ],
+      "cdc_weight_p5_p50_p95": [
+        50.6,
+        64.4,
+        88.5
+      ]
+    },
+    {
+      "age": 17,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        145.5,
+        157.4,
+        170.2
+      ],
+      "cdc_height_p5_p50_p95": [
+        152.3,
+        162.9,
+        173.6
+      ],
+      "anny_weight_p5_p50_p95": [
+        36.4,
+        52.7,
+        75.1
+      ],
+      "cdc_weight_p5_p50_p95": [
+        44.3,
+        55.1,
+        79.4
+      ]
+    },
+    {
+      "age": 18,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        162.7,
+        175.9,
+        188.2
+      ],
+      "cdc_height_p5_p50_p95": [
+        164.2,
+        176.1,
+        187.8
+      ],
+      "anny_weight_p5_p50_p95": [
+        49.8,
+        67.4,
+        98.5
+      ],
+      "cdc_weight_p5_p50_p95": [
+        53.1,
+        67.1,
+        91.8
+      ]
+    },
+    {
+      "age": 18,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        145.3,
+        158.0,
+        170.4
+      ],
+      "cdc_height_p5_p50_p95": [
+        152.5,
+        163.1,
+        173.8
+      ],
+      "anny_weight_p5_p50_p95": [
+        36.9,
+        53.1,
+        79.3
+      ],
+      "cdc_weight_p5_p50_p95": [
+        45.3,
+        56.1,
+        80.6
+      ]
+    },
+    {
+      "age": 19,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        164.1,
+        175.6,
+        189.9
+      ],
+      "cdc_height_p5_p50_p95": [
+        164.8,
+        176.6,
+        188.2
+      ],
+      "anny_weight_p5_p50_p95": [
+        49.8,
+        68.7,
+        102.8
+      ],
+      "cdc_weight_p5_p50_p95": [
+        54.7,
+        69.1,
+        93.9
+      ]
+    },
+    {
+      "age": 19,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        143.8,
+        158.0,
+        171.5
+      ],
+      "cdc_height_p5_p50_p95": [
+        152.6,
+        163.3,
+        173.9
+      ],
+      "anny_weight_p5_p50_p95": [
+        36.6,
+        53.2,
+        76.7
+      ],
+      "cdc_weight_p5_p50_p95": [
+        45.9,
+        57.3,
+        81.9
+      ]
+    },
+    {
+      "age": 20,
+      "sex": 0,
+      "anny_height_p5_p50_p95": [
+        164.2,
+        176.3,
+        190.3
+      ],
+      "cdc_height_p5_p50_p95": [
+        165.0,
+        176.8,
+        188.5
+      ],
+      "anny_weight_p5_p50_p95": [
+        52.9,
+        69.5,
+        101.7
+      ],
+      "cdc_weight_p5_p50_p95": [
+        55.7,
+        70.6,
+        95.7
+      ]
+    },
+    {
+      "age": 20,
+      "sex": 1,
+      "anny_height_p5_p50_p95": [
+        144.8,
+        157.4,
+        172.4
+      ],
+      "cdc_height_p5_p50_p95": [
+        152.7,
+        163.3,
+        174.0
+      ],
+      "anny_weight_p5_p50_p95": [
+        37.7,
+        52.9,
+        79.2
+      ],
+      "cdc_weight_p5_p50_p95": [
+        46.3,
+        58.2,
+        83.0
+      ]
+    }
+  ],
+  "fits": [
+    {
+      "age": 2,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 80.72977447509766,
+      "target_weight_kg": 10.640089988708496,
+      "height_err_mm": 34.95513916015625,
+      "weight_err_kg": 0.24434757232666016
+    },
+    {
+      "age": 2,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 86.45220184326172,
+      "target_weight_kg": 12.67076301574707,
+      "height_err_mm": 0.037994384765625,
+      "weight_err_kg": 0.0002651214599609375
+    },
+    {
+      "age": 2,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 92.1968765258789,
+      "target_weight_kg": 15.187773704528809,
+      "height_err_mm": 11.683197021484375,
+      "weight_err_kg": 0.09159278869628906
+    },
+    {
+      "age": 2,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 79.25981903076172,
+      "target_weight_kg": 10.210273742675781,
+      "height_err_mm": 0.0018310546875,
+      "weight_err_kg": 1.9073486328125e-05
+    },
+    {
+      "age": 2,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 84.97555541992188,
+      "target_weight_kg": 12.055039405822754,
+      "height_err_mm": 1.27655029296875,
+      "weight_err_kg": 0.008393287658691406
+    },
+    {
+      "age": 2,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 90.6635513305664,
+      "target_weight_kg": 14.566365242004395,
+      "height_err_mm": 18.689041137695312,
+      "weight_err_kg": 0.1435260772705078
+    },
+    {
+      "age": 3,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 88.58366394042969,
+      "target_weight_kg": 11.980456352233887,
+      "height_err_mm": 13.7957763671875,
+      "weight_err_kg": 0.08199119567871094
+    },
+    {
+      "age": 3,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 94.64636993408203,
+      "target_weight_kg": 14.257796287536621,
+      "height_err_mm": 8.516769409179688,
+      "weight_err_kg": 0.060601234436035156
+    },
+    {
+      "age": 3,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 101.26153564453125,
+      "target_weight_kg": 17.306461334228516,
+      "height_err_mm": 0.0017547607421875,
+      "weight_err_kg": 9.5367431640625e-06
+    },
+    {
+      "age": 3,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 87.26378631591797,
+      "target_weight_kg": 11.543322563171387,
+      "height_err_mm": 0.006256103515625,
+      "weight_err_kg": 1.811981201171875e-05
+    },
+    {
+      "age": 3,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 93.63381958007812,
+      "target_weight_kg": 13.789365768432617,
+      "height_err_mm": 0.0012969970703125,
+      "weight_err_kg": 6.67572021484375e-06
+    },
+    {
+      "age": 3,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 100.19149780273438,
+      "target_weight_kg": 17.127622604370117,
+      "height_err_mm": 0.3730010986328125,
+      "weight_err_kg": 0.002285003662109375
+    },
+    {
+      "age": 4,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 95.07805633544922,
+      "target_weight_kg": 13.479108810424805,
+      "height_err_mm": 2.2190093994140625,
+      "weight_err_kg": 0.00865936279296875
+    },
+    {
+      "age": 4,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 101.93730926513672,
+      "target_weight_kg": 16.14548110961914,
+      "height_err_mm": 3.945465087890625,
+      "weight_err_kg": 0.026926040649414062
+    },
+    {
+      "age": 4,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 108.91007995605469,
+      "target_weight_kg": 20.031967163085938,
+      "height_err_mm": 2.7973175048828125,
+      "weight_err_kg": 0.023199081420898438
+    },
+    {
+      "age": 4,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 93.52333068847656,
+      "target_weight_kg": 12.962984085083008,
+      "height_err_mm": 15.287094116210938,
+      "weight_err_kg": 0.07986736297607422
+    },
+    {
+      "age": 4,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 100.46804809570312,
+      "target_weight_kg": 15.708169937133789,
+      "height_err_mm": 0.0018310546875,
+      "weight_err_kg": 2.6702880859375e-05
+    },
+    {
+      "age": 4,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 107.79193115234375,
+      "target_weight_kg": 20.127458572387695,
+      "height_err_mm": 0.0017547607421875,
+      "weight_err_kg": 1.1444091796875e-05
+    },
+    {
+      "age": 5,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 100.96756744384766,
+      "target_weight_kg": 15.093711853027344,
+      "height_err_mm": 5.0527191162109375,
+      "weight_err_kg": 0.018294334411621094
+    },
+    {
+      "age": 5,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 108.62964630126953,
+      "target_weight_kg": 18.299123764038086,
+      "height_err_mm": 6.2837982177734375,
+      "weight_err_kg": 0.04571533203125
+    },
+    {
+      "age": 5,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 116.1561279296875,
+      "target_weight_kg": 23.22723388671875,
+      "height_err_mm": 1.181488037109375,
+      "weight_err_kg": 0.010179519653320312
+    },
+    {
+      "age": 5,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 99.85039520263672,
+      "target_weight_kg": 14.5689697265625,
+      "height_err_mm": 12.509231567382812,
+      "weight_err_kg": 0.07179546356201172
+    },
+    {
+      "age": 5,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 107.37068176269531,
+      "target_weight_kg": 17.837818145751953,
+      "height_err_mm": 0.0020599365234375,
+      "weight_err_kg": 0.0
+    },
+    {
+      "age": 5,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 115.48017120361328,
+      "target_weight_kg": 23.460309982299805,
+      "height_err_mm": 0.003204345703125,
+      "weight_err_kg": 1.33514404296875e-05
+    },
+    {
+      "age": 6,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 106.81816864013672,
+      "target_weight_kg": 16.791461944580078,
+      "height_err_mm": 13.808670043945312,
+      "weight_err_kg": 0.04955863952636719
+    },
+    {
+      "age": 6,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 115.12383270263672,
+      "target_weight_kg": 20.583568572998047,
+      "height_err_mm": 18.031997680664062,
+      "weight_err_kg": 0.1381206512451172
+    },
+    {
+      "age": 6,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 123.33297729492188,
+      "target_weight_kg": 26.728073120117188,
+      "height_err_mm": 0.594482421875,
+      "weight_err_kg": 0.005390167236328125
+    },
+    {
+      "age": 6,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 106.33476257324219,
+      "target_weight_kg": 16.289772033691406,
+      "height_err_mm": 6.9068145751953125,
+      "weight_err_kg": 0.04279899597167969
+    },
+    {
+      "age": 6,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 114.4226303100586,
+      "target_weight_kg": 20.136695861816406,
+      "height_err_mm": 0.002288818359375,
+      "weight_err_kg": 1.71661376953125e-05
+    },
+    {
+      "age": 6,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 123.26835632324219,
+      "target_weight_kg": 27.075729370117188,
+      "height_err_mm": 0.0017547607421875,
+      "weight_err_kg": 7.62939453125e-06
+    },
+    {
+      "age": 7,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 112.71353149414062,
+      "target_weight_kg": 18.5873966217041,
+      "height_err_mm": 24.290924072265625,
+      "weight_err_kg": 0.08970260620117188
+    },
+    {
+      "age": 7,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 121.50721740722656,
+      "target_weight_kg": 22.96273422241211,
+      "height_err_mm": 31.69036865234375,
+      "weight_err_kg": 0.25274085998535156
+    },
+    {
+      "age": 7,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 130.43914794921875,
+      "target_weight_kg": 30.562280654907227,
+      "height_err_mm": 0.3570556640625,
+      "weight_err_kg": 0.003437042236328125
+    },
+    {
+      "age": 7,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 112.56159973144531,
+      "target_weight_kg": 18.07539176940918,
+      "height_err_mm": 0.5831146240234375,
+      "weight_err_kg": 0.0038433074951171875
+    },
+    {
+      "age": 7,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 121.22102355957031,
+      "target_weight_kg": 22.64563751220703,
+      "height_err_mm": 0.060272216796875,
+      "weight_err_kg": 0.000400543212890625
+    },
+    {
+      "age": 7,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 130.70469665527344,
+      "target_weight_kg": 31.108036041259766,
+      "height_err_mm": 0.002899169921875,
+      "weight_err_kg": 1.9073486328125e-05
+    },
+    {
+      "age": 8,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 118.3585205078125,
+      "target_weight_kg": 20.497201919555664,
+      "height_err_mm": 34.58351135253906,
+      "weight_err_kg": 0.13393592834472656
+    },
+    {
+      "age": 8,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 127.63203430175781,
+      "target_weight_kg": 25.52606964111328,
+      "height_err_mm": 27.617950439453125,
+      "weight_err_kg": 0.15430641174316406
+    },
+    {
+      "age": 8,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 137.2766571044922,
+      "target_weight_kg": 34.89950180053711,
+      "height_err_mm": 0.2398681640625,
+      "weight_err_kg": 0.00247955322265625
+    },
+    {
+      "age": 8,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 118.118896484375,
+      "target_weight_kg": 19.977827072143555,
+      "height_err_mm": 6.1297607421875,
+      "weight_err_kg": 0.04245567321777344
+    },
+    {
+      "age": 8,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 127.35220336914062,
+      "target_weight_kg": 25.498802185058594,
+      "height_err_mm": 0.045166015625,
+      "weight_err_kg": 0.0003204345703125
+    },
+    {
+      "age": 8,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 137.3798065185547,
+      "target_weight_kg": 35.79964065551758,
+      "height_err_mm": 0.005340576171875,
+      "weight_err_kg": 4.1961669921875e-05
+    },
+    {
+      "age": 9,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 123.40390014648438,
+      "target_weight_kg": 22.532304763793945,
+      "height_err_mm": 68.82461547851562,
+      "weight_err_kg": 0.4504718780517578
+    },
+    {
+      "age": 9,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 133.28822326660156,
+      "target_weight_kg": 28.420637130737305,
+      "height_err_mm": 46.38946533203125,
+      "weight_err_kg": 0.4060096740722656
+    },
+    {
+      "age": 9,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 143.62448120117188,
+      "target_weight_kg": 39.90987014770508,
+      "height_err_mm": 0.005340576171875,
+      "weight_err_kg": 7.2479248046875e-05
+    },
+    {
+      "age": 9,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 122.85547637939453,
+      "target_weight_kg": 22.122774124145508,
+      "height_err_mm": 6.4157867431640625,
+      "weight_err_kg": 0.04663848876953125
+    },
+    {
+      "age": 9,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 132.70938110351562,
+      "target_weight_kg": 28.839839935302734,
+      "height_err_mm": 0.000152587890625,
+      "weight_err_kg": 1.52587890625e-05
+    },
+    {
+      "age": 9,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 143.29371643066406,
+      "target_weight_kg": 41.32087707519531,
+      "height_err_mm": 0.194854736328125,
+      "weight_err_kg": 0.00152587890625
+    },
+    {
+      "age": 10,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 127.81318664550781,
+      "target_weight_kg": 24.747661590576172,
+      "height_err_mm": 68.3184814453125,
+      "weight_err_kg": 0.4762287139892578
+    },
+    {
+      "age": 10,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 138.41427612304688,
+      "target_weight_kg": 31.783123016357422,
+      "height_err_mm": 39.59686279296875,
+      "weight_err_kg": 0.37154388427734375
+    },
+    {
+      "age": 10,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 149.43795776367188,
+      "target_weight_kg": 45.648719787597656,
+      "height_err_mm": 0.001068115234375,
+      "weight_err_kg": 2.6702880859375e-05
+    },
+    {
+      "age": 10,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 127.09398651123047,
+      "target_weight_kg": 24.636564254760742,
+      "height_err_mm": 2.339019775390625,
+      "weight_err_kg": 0.017854690551757812
+    },
+    {
+      "age": 10,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 137.76913452148438,
+      "target_weight_kg": 32.71868133544922,
+      "height_err_mm": 0.000457763671875,
+      "weight_err_kg": 0.0
+    },
+    {
+      "age": 10,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 149.09197998046875,
+      "target_weight_kg": 47.62275695800781,
+      "height_err_mm": 1.49810791015625,
+      "weight_err_kg": 0.0131072998046875
+    },
+    {
+      "age": 11,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 132.03163146972656,
+      "target_weight_kg": 27.2707576751709,
+      "height_err_mm": 63.41423034667969,
+      "weight_err_kg": 0.4786052703857422
+    },
+    {
+      "age": 11,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 143.31072998046875,
+      "target_weight_kg": 35.71694564819336,
+      "height_err_mm": 27.524566650390625,
+      "weight_err_kg": 0.2800483703613281
+    },
+    {
+      "age": 11,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 155.0561981201172,
+      "target_weight_kg": 52.00545883178711,
+      "height_err_mm": 0.001068115234375,
+      "weight_err_kg": 2.288818359375e-05
+    },
+    {
+      "age": 11,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 131.9217987060547,
+      "target_weight_kg": 27.572980880737305,
+      "height_err_mm": 0.31005859375,
+      "weight_err_kg": 0.002490997314453125
+    },
+    {
+      "age": 11,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 143.6949920654297,
+      "target_weight_kg": 37.0211067199707,
+      "height_err_mm": 0.0006103515625,
+      "weight_err_kg": 0.0
+    },
+    {
+      "age": 11,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 155.77212524414062,
+      "target_weight_kg": 54.387901306152344,
+      "height_err_mm": 4.06951904296875,
+      "weight_err_kg": 0.0382843017578125
+    },
+    {
+      "age": 12,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 136.87509155273438,
+      "target_weight_kg": 30.274599075317383,
+      "height_err_mm": 60.76934814453125,
+      "weight_err_kg": 0.4823760986328125
+    },
+    {
+      "age": 12,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 148.7917022705078,
+      "target_weight_kg": 40.26827621459961,
+      "height_err_mm": 21.880950927734375,
+      "weight_err_kg": 0.2370147705078125
+    },
+    {
+      "age": 12,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 161.2924041748047,
+      "target_weight_kg": 58.7352180480957,
+      "height_err_mm": 0.001220703125,
+      "weight_err_kg": 2.6702880859375e-05
+    },
+    {
+      "age": 12,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 138.6058349609375,
+      "target_weight_kg": 30.8657283782959,
+      "height_err_mm": 4.693450927734375,
+      "weight_err_kg": 0.040130615234375
+    },
+    {
+      "age": 12,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 150.89364624023438,
+      "target_weight_kg": 41.46335983276367,
+      "height_err_mm": 0.0006103515625,
+      "weight_err_kg": 1.1444091796875e-05
+    },
+    {
+      "age": 12,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 162.91285705566406,
+      "target_weight_kg": 61.09020233154297,
+      "height_err_mm": 3.899383544921875,
+      "weight_err_kg": 0.037445068359375
+    },
+    {
+      "age": 13,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 142.99545288085938,
+      "target_weight_kg": 33.893287658691406,
+      "height_err_mm": 63.628387451171875,
+      "weight_err_kg": 0.5360374450683594
+    },
+    {
+      "age": 13,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 155.7642059326172,
+      "target_weight_kg": 45.36960220336914,
+      "height_err_mm": 23.638458251953125,
+      "weight_err_kg": 0.2716026306152344
+    },
+    {
+      "age": 13,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 168.79226684570312,
+      "target_weight_kg": 65.54181671142578,
+      "height_err_mm": 0.00091552734375,
+      "weight_err_kg": 3.814697265625e-05
+    },
+    {
+      "age": 13,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 145.43252563476562,
+      "target_weight_kg": 34.32052993774414,
+      "height_err_mm": 11.33056640625,
+      "weight_err_kg": 0.1027679443359375
+    },
+    {
+      "age": 13,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 156.9644317626953,
+      "target_weight_kg": 45.65776824951172,
+      "height_err_mm": 0.00030517578125,
+      "weight_err_kg": 1.52587890625e-05
+    },
+    {
+      "age": 13,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 168.27230834960938,
+      "target_weight_kg": 67.13687896728516,
+      "height_err_mm": 3.170928955078125,
+      "weight_err_kg": 0.03188323974609375
+    },
+    {
+      "age": 14,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 149.97312927246094,
+      "target_weight_kg": 38.10456085205078,
+      "height_err_mm": 70.054931640625,
+      "weight_err_kg": 0.6285285949707031
+    },
+    {
+      "age": 14,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 163.53504943847656,
+      "target_weight_kg": 50.77859115600586,
+      "height_err_mm": 31.059722900390625,
+      "weight_err_kg": 0.377197265625
+    },
+    {
+      "age": 14,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 176.4514923095703,
+      "target_weight_kg": 72.15219116210938,
+      "height_err_mm": 0.000762939453125,
+      "weight_err_kg": 2.288818359375e-05
+    },
+    {
+      "age": 14,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 149.45623779296875,
+      "target_weight_kg": 37.651268005371094,
+      "height_err_mm": 9.51629638671875,
+      "weight_err_kg": 0.0899200439453125
+    },
+    {
+      "age": 14,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 160.2997283935547,
+      "target_weight_kg": 49.22993469238281,
+      "height_err_mm": 0.000152587890625,
+      "weight_err_kg": 7.62939453125e-06
+    },
+    {
+      "age": 14,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 171.1639404296875,
+      "target_weight_kg": 72.04449462890625,
+      "height_err_mm": 1.79534912109375,
+      "weight_err_kg": 0.01944732666015625
+    },
+    {
+      "age": 15,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 156.21742248535156,
+      "target_weight_kg": 42.6375732421875,
+      "height_err_mm": 70.80581665039062,
+      "weight_err_kg": 0.6793441772460938
+    },
+    {
+      "age": 15,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 169.74053955078125,
+      "target_weight_kg": 56.071163177490234,
+      "height_err_mm": 34.049224853515625,
+      "weight_err_kg": 0.4347801208496094
+    },
+    {
+      "age": 15,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 182.09271240234375,
+      "target_weight_kg": 78.33720397949219,
+      "height_err_mm": 0.00091552734375,
+      "weight_err_kg": 1.52587890625e-05
+    },
+    {
+      "age": 15,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 151.1754150390625,
+      "target_weight_kg": 40.55392074584961,
+      "height_err_mm": 1.80389404296875,
+      "weight_err_kg": 0.017482757568359375
+    },
+    {
+      "age": 15,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 161.81735229492188,
+      "target_weight_kg": 51.949256896972656,
+      "height_err_mm": 0.001068115234375,
+      "weight_err_kg": 7.62939453125e-06
+    },
+    {
+      "age": 15,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 172.53370666503906,
+      "target_weight_kg": 75.59242248535156,
+      "height_err_mm": 0.344085693359375,
+      "weight_err_kg": 0.00392913818359375
+    },
+    {
+      "age": 16,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 160.5143280029297,
+      "target_weight_kg": 46.981441497802734,
+      "height_err_mm": 61.134033203125,
+      "weight_err_kg": 0.6276702880859375
+    },
+    {
+      "age": 16,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 173.40138244628906,
+      "target_weight_kg": 60.746986389160156,
+      "height_err_mm": 28.762664794921875,
+      "weight_err_kg": 0.3828010559082031
+    },
+    {
+      "age": 16,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 185.28042602539062,
+      "target_weight_kg": 83.86919403076172,
+      "height_err_mm": 0.000762939453125,
+      "weight_err_kg": 3.0517578125e-05
+    },
+    {
+      "age": 16,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 151.90269470214844,
+      "target_weight_kg": 42.802032470703125,
+      "height_err_mm": 7.822113037109375,
+      "weight_err_kg": 0.07688140869140625
+    },
+    {
+      "age": 16,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 162.52870178222656,
+      "target_weight_kg": 53.82138442993164,
+      "height_err_mm": 0.872344970703125,
+      "weight_err_kg": 0.01027679443359375
+    },
+    {
+      "age": 16,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 173.19923400878906,
+      "target_weight_kg": 77.90345001220703,
+      "height_err_mm": 0.0128173828125,
+      "weight_err_kg": 0.00016021728515625
+    },
+    {
+      "age": 17,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 162.94696044921875,
+      "target_weight_kg": 50.55931091308594,
+      "height_err_mm": 44.385833740234375,
+      "weight_err_kg": 0.5029640197753906
+    },
+    {
+      "age": 17,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 175.2397918701172,
+      "target_weight_kg": 64.44032287597656,
+      "height_err_mm": 13.599853515625,
+      "weight_err_kg": 0.18990325927734375
+    },
+    {
+      "age": 17,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 186.91102600097656,
+      "target_weight_kg": 88.46455383300781,
+      "height_err_mm": 0.00091552734375,
+      "weight_err_kg": 7.62939453125e-06
+    },
+    {
+      "age": 17,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 152.25564575195312,
+      "target_weight_kg": 44.33665084838867,
+      "height_err_mm": 12.192535400390625,
+      "weight_err_kg": 0.12176132202148438
+    },
+    {
+      "age": 17,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 162.9013214111328,
+      "target_weight_kg": 55.09172058105469,
+      "height_err_mm": 0.381927490234375,
+      "weight_err_kg": 0.004734039306640625
+    },
+    {
+      "age": 17,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 173.550537109375,
+      "target_weight_kg": 79.408447265625,
+      "height_err_mm": 0.01190185546875,
+      "weight_err_kg": 0.00014495849609375
+    },
+    {
+      "age": 18,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 164.175048828125,
+      "target_weight_kg": 53.064056396484375,
+      "height_err_mm": 30.451202392578125,
+      "weight_err_kg": 0.366180419921875
+    },
+    {
+      "age": 18,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 176.134765625,
+      "target_weight_kg": 67.1064224243164,
+      "height_err_mm": 4.65179443359375,
+      "weight_err_kg": 0.0663299560546875
+    },
+    {
+      "age": 18,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 187.7616729736328,
+      "target_weight_kg": 91.82817077636719,
+      "height_err_mm": 0.00091552734375,
+      "weight_err_kg": 7.62939453125e-06
+    },
+    {
+      "age": 18,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 152.45240783691406,
+      "target_weight_kg": 45.29816818237305,
+      "height_err_mm": 12.775726318359375,
+      "weight_err_kg": 0.129852294921875
+    },
+    {
+      "age": 18,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 163.11717224121094,
+      "target_weight_kg": 56.14099884033203,
+      "height_err_mm": 0.112762451171875,
+      "weight_err_kg": 0.001461029052734375
+    },
+    {
+      "age": 18,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 173.7512664794922,
+      "target_weight_kg": 80.64765930175781,
+      "height_err_mm": 0.141754150390625,
+      "weight_err_kg": 0.0018157958984375
+    },
+    {
+      "age": 19,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 164.760009765625,
+      "target_weight_kg": 54.692054748535156,
+      "height_err_mm": 20.735321044921875,
+      "weight_err_kg": 0.25705718994140625
+    },
+    {
+      "age": 19,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 176.59112548828125,
+      "target_weight_kg": 69.05176544189453,
+      "height_err_mm": 0.857696533203125,
+      "weight_err_kg": 0.012298583984375
+    },
+    {
+      "age": 19,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 188.2360382080078,
+      "target_weight_kg": 93.919677734375,
+      "height_err_mm": 0.000457763671875,
+      "weight_err_kg": 5.340576171875e-05
+    },
+    {
+      "age": 19,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 152.57212829589844,
+      "target_weight_kg": 45.92750930786133,
+      "height_err_mm": 12.781524658203125,
+      "weight_err_kg": 0.13134765625
+    },
+    {
+      "age": 19,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 163.25039672851562,
+      "target_weight_kg": 57.256797790527344,
+      "height_err_mm": 0.053558349609375,
+      "weight_err_kg": 0.00069427490234375
+    },
+    {
+      "age": 19,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 173.8725128173828,
+      "target_weight_kg": 81.91800689697266,
+      "height_err_mm": 0.3375244140625,
+      "weight_err_kg": 0.00447845458984375
+    },
+    {
+      "age": 20,
+      "sex": 0,
+      "percentile": "P5",
+      "target_height_cm": 165.03884887695312,
+      "target_weight_kg": 55.660709381103516,
+      "height_err_mm": 15.005340576171875,
+      "weight_err_kg": 0.18893814086914062
+    },
+    {
+      "age": 20,
+      "sex": 0,
+      "percentile": "P50",
+      "target_height_cm": 176.84922790527344,
+      "target_weight_kg": 70.59761810302734,
+      "height_err_mm": 0.49468994140625,
+      "weight_err_kg": 0.00716400146484375
+    },
+    {
+      "age": 20,
+      "sex": 0,
+      "percentile": "P95",
+      "target_height_cm": 188.5290069580078,
+      "target_weight_kg": 95.71431732177734,
+      "height_err_mm": 0.0018310546875,
+      "weight_err_kg": 4.57763671875e-05
+    },
+    {
+      "age": 20,
+      "sex": 1,
+      "percentile": "P5",
+      "target_height_cm": 152.65072631835938,
+      "target_weight_kg": 46.289634704589844,
+      "height_err_mm": 12.609405517578125,
+      "weight_err_kg": 0.13060760498046875
+    },
+    {
+      "age": 20,
+      "sex": 1,
+      "percentile": "P50",
+      "target_height_cm": 163.3382568359375,
+      "target_weight_kg": 58.218971252441406,
+      "height_err_mm": 0.01922607421875,
+      "weight_err_kg": 0.000270843505859375
+    },
+    {
+      "age": 20,
+      "sex": 1,
+      "percentile": "P95",
+      "target_height_cm": 173.95068359375,
+      "target_weight_kg": 82.9537582397461,
+      "height_err_mm": 0.589599609375,
+      "weight_err_kg": 0.0081634521484375
+    }
+  ]
+}

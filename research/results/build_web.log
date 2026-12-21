@@ -1,0 +1,56 @@
+== step 2: scripts/web_prepare.py sets
+{'density': 512, 'tune': 200, 'cal': 256, 'eval': 999}
+== step 2 done in 17s
+== step 3: scripts/evaluate.mjs density
+density kg/m^3 [male, female]: 1040.0, 1006.0
+== step 3 done in 38s
+== step 4: scripts/web_prepare.py mlp
+     \\?\C:\Users\tharu\AppData\Local\NVIDIA\warp\Cache\1.20.1
+synthetic adults measured: (30000, 17) in 418s
+mlp saved
+== step 4 done in 447s
+== step 5: scripts/export_web.py base
+     \\?\C:\Users\tharu\AppData\Local\NVIDIA\warp\Cache\1.20.1
+bundle MB: 11.9 manifest KB: 39
+fixtures written
+== step 5 done in 8s
+== step 6: scripts/evaluate.mjs eval
+[   30s] tune prior 0.03 37.75 / 37.87 mm
+[   55s] tune prior 0.1 37.75 / 37.49 mm
+[   78s] tune prior 0.3 37.75 / 37.47 mm
+[   78s] prior 0.3
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:27688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Worker]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+[  208s] height+weight  fit      ANSUR raw 38.3 cal 19.0 | BodyM raw 30.5 cal 41.4
+[  208s] height+weight  mlp      ANSUR raw 41.0 cal 20.3 | BodyM raw 27.4 cal 39.4
+[  208s] height+weight  mlp+fit  ANSUR raw 38.0 cal 18.5 | BodyM raw 26.5 cal 37.8
+[  387s] +waist         fit      ANSUR raw 38.4 cal 19.3 | BodyM raw 29.4 cal 39.5
+[  387s] +waist         mlp      ANSUR raw 39.8 cal 19.6 | BodyM raw 26.2 cal 38.6
+[  387s] +waist         mlp+fit  ANSUR raw 38.2 cal 19.5 | BodyM raw 27.7 cal 37.3
+[  595s] +chest+hip     fit      ANSUR raw 38.1 cal 18.6 | BodyM raw 23.3 cal 40.2
+[  595s] +chest+hip     mlp      ANSUR raw 37.9 cal 17.4 | BodyM raw 22.6 cal 40.4
+[  595s] +chest+hip     mlp+fit  ANSUR raw 36.2 cal 17.2 | BodyM raw 23.0 cal 38.6
+[  596s] wrote research/results/web_eval.json
+== step 6 done in 596s
+== step 7: scripts/export_web.py final
+     \\?\C:\Users\tharu\AppData\Local\NVIDIA\warp\Cache\1.20.1
+bundle MB: 11.9 manifest KB: 43
+fixtures written
+== step 7 done in 8s
+== step 8: scripts/engine-check.mjs
+coeffs max |Δ| 2.22e-16; vertex max |Δ| 0.2223 mm
+measurements max |Δ| 0.331 mm, weight 0.0010 kg
+fit: 275 ms, 11 full evals; |Δz| 0.0191; measurements max |Δ| vs Python 0.418 mm
+fit timing over 32 fits: median 250 ms, max 548 ms; adult full evals mean 16.3
+ENGINE PARITY OK
+== step 8 done in 10s

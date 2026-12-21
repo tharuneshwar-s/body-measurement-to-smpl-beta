@@ -1,70 +1,83 @@
-# 3D Human Body Shape Estimation from Anthropometric Measurements
+# body-measurement-to-smpl-beta
 
-This project demonstrates 3D human body shape estimation using the SMPLX model and anthropometric measurements. It predicts SMPLX beta parameters from common body measurements, enabling the creation of personalized 3D avatars. 
+Turn **height and weight** (plus waist, chest and hip if you know them) into a **3D body**, with every
+other measurement estimated and its typical error shown. Everything runs in the browser: no server,
+nothing uploaded.
 
-## Project Overview
+![Dragging the height, weight and waist sliders, then child mode across ages](samples/demo.gif)
 
-This project aims to predict SMPLX beta parameters (which control body shape) from readily obtainable anthropometric measurements.  The goal is to provide a way to generate customized 3D human models for various applications without requiring complex 3D scanning equipment.
+- **Default body model: [Anny](https://github.com/naver/anny)** (NAVER; Apache-2.0 code, CC0 assets), so
+  the demo can be published as a static site.
+- **Optional SMPL-X**: works if you download the SMPL-X files yourself (see below).
+- **Children (2–17)**: Anny's age-aware body, starting from CDC growth-chart medians.
+- Sliders for every measurement, cm/kg or in/lb, measurement lines drawn on the body, GLB download.
 
-**Key Features:**
+How accurate it is, and why it is built this way: [`research/README.md`](research/README.md).
 
-- **Data Acquisition:**
-  - I began with the Spring dataset of 3000 human meshes. Additionally, I used PyAutoGUI to automate the collection of around 2400 data points from a body creator software (with appropriate permissions, of course!).
-- **Feature Extraction:**
-  - Leveraging @Meshcapade for mesh processing(Extract Betas from Vertices and Faces from mesh) and the SMPL-Anthropometry repository, I extracted 17 crucial features like chest, waist, hip circumference and etc from the mesh data.
+## Run it
 
-- **Model Development:**
-  - Using these features, I trained a PyTorch model to predict SMPLX beta parameters.
+```bash
+cd ui
+npm install
+npm run dev            # http://localhost:5173
+```
 
-- **Real-Time Visualization:**
-  - To make it interactive, I developed a Flask backend and used Three.js to create a real-time 3D visualization. The model updates dynamically as input measurements are changed – a really cool visual experience!
+The body model bundle (`ui/public/models/anny.bin`, 12 MB) is committed, so nothing else is needed.
 
+### Optional: SMPL-X
 
-<br/>
-<br/>
+SMPL-X is licensed by MPI-IS for non-commercial research and can't be redistributed, so it's never
+shipped. Register at <https://smpl-x.is.tue.mpg.de>, download **SMPL-X v1.1 (NPZ)**, then either:
 
-### Through this project, I gained valuable insights into:
-**SMPLX:** The structure and capabilities of this impressive 3D body model.
+- **Local**: put `SMPLX_MALE.npz` and `SMPLX_FEMALE.npz` in `server/models/body_models/smplx/` (or set
+  `SMPLX_MODEL_PATH`). `npm run dev`, or `python serve.py` after `npm run build`, serves them to the app
+  and the **SMPL-X** button loads them directly.
+- **Any deployment** (including the public demo): click **SMPL-X** and pick the two `.npz` files. They
+  are read in your browser and never uploaded.
 
-**PyTorch:** Building and training deep learning models.
+SMPL-X mode fits the 10 betas to your measurements. It uses no learned starting guess and no
+tape-measure correction (both would be derived from SMPL-X), and has no child mode.
 
-**Three.js:** The exciting possibilities of 3D rendering and manipulation.
+### Build and serve
 
+```bash
+cd ui && npm run build && cd ..
+python serve.py        # http://127.0.0.1:8000, standard library only
+```
 
-<br/>
-<br/>
+`ui/dist/` is a static site. To deploy it as a Hugging Face **static** Space, copy `ui/dist/*` into the
+Space repository (`ui/public/README.md` becomes the Space card).
 
+## How it works
 
-This journey has sparked my interest in further exploring areas like human pose and shape estimation for applications in virtual try-on, avatar creation, and more.
+```mermaid
+flowchart LR
+  I[Any subset of 17 measurements<br/>+ sex, or child age] --> M[Masked MLP<br/>first guess]
+  M --> F[Levenberg–Marquardt fit<br/>of Anny's 6 sliders]
+  F --> C[Tape-measure correction<br/>learned on ANSUR II]
+  C --> O[Body + every measurement<br/>+ typical error]
+```
 
-Important Note: SMPLX and the body creator software I used require licensing for commercial use. Be sure to check the official sources for terms and permissions.
+- **Measurements** follow [SMPL-Anthropometry](https://github.com/DavidBoja/SMPL-Anthropometry): lengths
+  between landmark points, circumferences as the convex hull of a plane cut through a body part, weight
+  from mesh volume. They were transferred to Anny's own mesh and checked against the SMPL-X-layout
+  reference (`research/scripts/web_check.py`).
+- **Fitting** happens in a Web Worker: finite-difference Jacobian on only the vertices the measurements
+  read, analytic gradient for weight. A fit usually takes 0.3–0.8 s; rare hard cases take up to about 2 s.
+- **The engine** (`ui/src/engine/`) mirrors the Python reference `research/bodybench/web.py`.
+  `npm run check:engine` compares them.
 
+## Repository
 
+```
+ui/                  web app (React, three.js); ui/src/engine = body model, measurements, fitting
+ui/public/models/    Anny bundle generated by research/scripts/export_web.py
+research/            model comparison, accuracy evaluation, bundle export
+serve.py             optional local server (serves your own SMPL-X files)
+```
 
-<br/>
-<br/>
+## Licence
 
-
-What advancements in 3D human body modeling are you most excited about?
-
-
-<br/>
-<br/>
-
-
-## Sample Demonstration
-
-
-
-https://github.com/user-attachments/assets/73bd7014-aa89-41de-a501-5830fcf5046a
-
-
-
-
-## Links
-
-> **SMPL-Anthropometry Repository:** https://github.com/DavidBoja/SMPL-Anthropometry
-
-> **SMPL:** https://smpl-x.is.tue.mpg.de/
-
-> **Meshcapade:** https://meshcapade.com/
+Code: MIT (`LICENSE`). Anny: Apache-2.0 code, CC0 assets. CDC growth charts: public domain. SMPL-X: MPI-IS
+non-commercial licence, not included. The research uses BodyM (CC BY-NC 4.0) for evaluation only; nothing
+in the app is trained on it.
