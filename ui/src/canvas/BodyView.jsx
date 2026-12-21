@@ -93,6 +93,9 @@ const BodyView = forwardRef(function BodyView({ positions, faces, upAxis, loops,
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.computeVertexNormals();
     geometry.computeBoundingBox();
+    // three.js caches the bounding sphere used for frustum culling. If a frame rendered while the geometry
+    // had faces but no positions, it cached an empty sphere and the body would be culled forever.
+    geometry.computeBoundingSphere();
     group.rotation.set(upAxis === "z" ? -Math.PI / 2 : 0, 0, 0);
     group.position.set(0, 0, 0);
     group.updateMatrixWorld(true);
