@@ -14,7 +14,67 @@ nothing uploaded.
 - **Children (2–17)**: Anny's age-aware body, starting from CDC growth-chart medians.
 - Sliders for every measurement, cm/kg or in/lb, measurement lines drawn on the body, GLB download.
 
-How accurate it is, and why it is built this way: [`research/README.md`](research/README.md).
+## Screenshots
+
+| Adult, waist entered | Child mode (age 9) | Female, inches / pounds |
+|---|---|---|
+| ![Adult male with the waist slider set; the waist loop is highlighted on the body and the results table shows each measurement with its typical error](samples/shot-adult.png) | ![Child mode at age 9, starting from CDC median height and weight, with growth-chart percentiles](samples/shot-child.png) | ![Adult female in imperial units with the hip loop highlighted](samples/shot-female-imperial.png) |
+
+Entered measurements show how far the fitted body is from what you typed. Estimated ones show the
+typical error measured on real people (below).
+
+## Accuracy
+
+Mean absolute error, in mm, on the measurements you **did not** enter. Measured with the shipped
+JavaScript engine (`ui/scripts/evaluate.mjs`) on people held out from all training and calibration.
+
+| You enter | ANSUR II (tape-measured, 512 people) | BodyM (3D scans, 487 people) |
+|---|---:|---:|
+| Height + weight | **18.5** | 26.5 |
+| + waist | **19.5** | 27.7 |
+| + chest + hip | **17.2** | 23.0 |
+| *Old v1 MLP (previous version), given all 17* | *48.7* ¹ | — |
+
+ANSUR II errors include the tape-measure correction the app applies. That correction is learned on ANSUR,
+which measures differently from BodyM's scans, so the BodyM column is shown without it.
+
+¹ Error of the old app's mesh on all 17 measurements it was given, 1,266 ANSUR II people
+(`research/results/tables.md`, Q1): even with every measurement as input, it was further off than the
+new app is on measurements it never sees.
+
+<details>
+<summary>Per measurement (ANSUR II, mm)</summary>
+
+| Measurement | Height + weight | + waist | + chest + hip |
+|---|---:|---:|---:|
+| Head circumference | 13.2 | 13.0 | 13.1 |
+| Neck circumference | 17.6 | 19.5 | 18.7 |
+| Shoulder to crotch | 19.6 | 21.5 | 25.1 |
+| Chest circumference | 29.9 | 38.5 | entered |
+| Waist circumference | 38.2 | entered | entered |
+| Hip circumference | 23.3 | 29.2 | entered |
+| Wrist circumference | 10.8 | 10.3 | 9.7 |
+| Bicep circumference | 15.9 | 18.7 | 17.3 |
+| Forearm circumference | 18.6 | 19.0 | 18.4 |
+| Arm length | 13.8 | 15.4 | 15.6 |
+| Inside leg height | 20.1 | 20.0 | 22.2 |
+| Thigh circumference | 21.5 | 22.7 | 24.9 |
+| Calf circumference | 13.9 | 13.9 | 15.2 |
+| Ankle circumference | 9.2 | 9.6 | 9.2 |
+| Shoulder breadth | 12.7 | 21.6 | 17.6 |
+
+</details>
+
+**Limitations**
+
+- Two bodies with the same height and weight can differ by several centimetres around the waist; no
+  method recovers that from height and weight alone. Enter the measurements you know.
+- Anny has 6 shape controls, so it can't always match every entered value exactly; the app shows the gap.
+- Children: no public dataset with child circumferences exists, so child mode is checked only against CDC
+  height and weight medians and is labelled approximate.
+- SMPL-X mode has no tape-measure correction and no typical-error figures.
+
+Method, model comparison (SMPL-X, Anny, MHR) and the full tables: [`research/README.md`](research/README.md).
 
 ## Run it
 
