@@ -4,6 +4,8 @@ Turn **height and weight** (plus waist, chest and hip if you know them) into a *
 other measurement estimated and its typical error shown. Everything runs in the browser: no server,
 nothing uploaded.
 
+**Live demo: <https://huggingface.co/spaces/Tharuneshwar/body-measurements>**
+
 ![Dragging the height, weight and waist sliders, then child mode across ages](samples/demo.gif)
 
 - **Default body model: [Anny](https://github.com/naver/anny)** (NAVER; Apache-2.0 code, CC0 assets), so
